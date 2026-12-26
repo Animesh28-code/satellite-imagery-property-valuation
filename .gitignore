@@ -1,24 +1,20 @@
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Environments
 .venv/
 venv/
-env/
-
-# Jupyter
+__pycache__/
+*.py[cod]
 .ipynb_checkpoints/
-
-# Data / outputs (usually big)
-images/
+.pytest_cache/
+.env
+.env.*
+!.env.example
 data/
+images/
+artifacts/
+demo/
+mlruns/
+mlflow.db
 *.npy
 *.joblib
 *.csv
-
-# OS
 .DS_Store
 Thumbs.db

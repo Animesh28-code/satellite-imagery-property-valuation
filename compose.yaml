@@ -1,0 +1,38 @@
+services:
+  trainer:
+    build:
+      context: .
+      args:
+        INSTALL_RESNET: "${INSTALL_RESNET:-false}"
+    profiles: ["training"]
+    command: python -m property_valuation.train --demo --trees 30 --output artifacts/demo
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./demo:/app/demo
+      - ./data:/app/data:ro
+      - ./images:/app/images:ro
+  api:
+    build:
+      context: .
+      args:
+        INSTALL_RESNET: "${INSTALL_RESNET:-false}"
+    environment:
+      MODEL_PATH: "${MODEL_PATH:-artifacts/demo/model.joblib}"
+      MAPBOX_TOKEN: "${MAPBOX_TOKEN:-}"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+  dashboard:
+    build:
+      context: .
+      args:
+        INSTALL_RESNET: "${INSTALL_RESNET:-false}"
+    command: streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+    environment:
+      API_URL: http://api:8000
+    depends_on: [api]
+    volumes:
+      - ./demo:/app/demo:ro
+    ports:
+      - "127.0.0.1:8501:8501"
