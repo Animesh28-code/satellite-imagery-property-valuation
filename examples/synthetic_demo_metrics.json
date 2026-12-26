@@ -1,0 +1,50 @@
+{
+  "dataset_kind": "synthetic_demo",
+  "encoder": "demo",
+  "split": "geographic_grid_group_holdout",
+  "grid_degrees": 0.05,
+  "seed": 42,
+  "trees": 30,
+  "source_counts": {
+    "input_rows": 160,
+    "invalid_rows": 0,
+    "duplicate_rows_removed": 0
+  },
+  "aligned_rows": 160,
+  "missing_or_invalid_images": 0,
+  "train_rows": 125,
+  "validation_rows": 35,
+  "train_groups": 44,
+  "validation_groups": 12,
+  "image_embedding_dim": 432,
+  "pca_components": 64,
+  "pca_explained_variance": 0.9999989867210388,
+  "metrics": {
+    "tabular_only": {
+      "mae": 46058.794685714296,
+      "rmse": 57459.35738630399,
+      "r2": 0.7320682174421496
+    },
+    "image_only": {
+      "mae": 116454.50649702945,
+      "rmse": 149235.11336246697,
+      "r2": -0.8073603225405639
+    },
+    "fusion_raw": {
+      "mae": 31581.505561904763,
+      "rmse": 39330.49082017983,
+      "r2": 0.8744659799938882
+    },
+    "fusion_pca": {
+      "mae": 40581.69961904762,
+      "rmse": 54039.7354786364,
+      "r2": 0.7630104844188423
+    }
+  },
+  "holdout_block_permutation_mae_delta": {
+    "tabular": 83637.40067619049,
+    "image": 11642.192136507934
+  },
+  "served_model": "fusion_pca",
+  "note": "All metrics use the same held-out rows. PCA and preprocessing fit only on training rows."
+}
